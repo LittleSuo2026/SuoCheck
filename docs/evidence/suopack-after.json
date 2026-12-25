@@ -1,0 +1,1 @@
+{"base": "9b149b89dc1d86af35532126228bb16513864c34", "changed": ["CHANGELOG.md", "README.md", "pyproject.toml", "src/suopack/__init__.py", "src/suopack/cli.py", "src/suopack/core.py", "tests/test_cli.py"], "findings": [], "head": null, "snapshot": "worktree", "summary": {"mismatch": 0, "needs_review": 0}, "version": 1}

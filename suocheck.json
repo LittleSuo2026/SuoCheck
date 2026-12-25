@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "impact": [
+    {
+      "id": "cli-docs",
+      "watch": ["suocheck/**/*.py"],
+      "require": ["README.md"],
+      "message": "Review CLI documentation after changing the implementation."
+    }
+  ],
+  "equal": [
+    {
+      "id": "package-readme-version",
+      "left": {"file": "pyproject.toml", "pattern": "^version = \"([^\"]+)\"$"},
+      "right": {"file": "README.md", "pattern": "^\\*\\*Version: ([0-9.]+)\\*\\*"}
+    },
+    {
+      "id": "runtime-package-version",
+      "left": {"file": "pyproject.toml", "pattern": "^version = \"([^\"]+)\"$"},
+      "right": {"file": "suocheck/__init__.py", "pattern": "^__version__ = \"([^\"]+)\"$"}
+    }
+  ],
+  "exists": [
+    {"id": "license-present", "path": "LICENSE"},
+    {"id": "test-suite-present", "path": "tests/test_cli.py"}
+  ]
+}
