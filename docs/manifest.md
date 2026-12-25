@@ -1,6 +1,6 @@
 # Artifact manifests
 
-Part of SuoCheck 0.2.0
+Part of SuoCheck 0.3.0
 
 A small, local CLI for building deterministic SHA-256 manifests of a directory
 and checking whether an artifact handoff, backup, or asset folder still

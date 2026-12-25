@@ -229,7 +229,7 @@ class CliTests(unittest.TestCase):
             self.assertEqual(result.stdout, "")
 
     def test_version_and_help(self):
-        self.assertEqual(self.cli("--version").stdout.strip(), "suopack 0.2.0")
+        self.assertEqual(self.cli("--version").stdout.strip(), "suopack 0.3.0")
         self.assertEqual(self.cli("--help").returncode, 0)
 
 if __name__ == "__main__":

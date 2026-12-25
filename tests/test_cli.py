@@ -44,9 +44,10 @@ class CLITests(unittest.TestCase):
         self.git("add", "-A")
         self.git("commit", "-qm", msg)
 
-    def run_cli(self, *args, json_format=True):
+    def run_cli(self, *args, json_format=True, extra_env=None):
         env = os.environ.copy()
         env["PYTHONPATH"] = str(PACKAGE)
+        env.update(extra_env or {})
         return subprocess.run([sys.executable, "-m", "suocheck", "--root", str(self.root),
                                *(["--format", "json"] if json_format else []), *args],
                               env=env, text=True, capture_output=True, check=False)
@@ -84,6 +85,16 @@ class CLITests(unittest.TestCase):
         self.put("docs/guide.md", "# Changed\n")
         self.assert_result(self.run_cli("--staged"), 1, 1, 1)
         self.assert_result(self.run_cli("--strict"), 0, 0, 0)
+
+    def test_hook_rejects_nonstandard_index(self):
+        alt = self.root / ".git" / "alternate-index"
+        result = self.run_cli("--staged", extra_env={"GIT_INDEX_FILE": str(alt)})
+        self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+        self.assertIn("alternate Git index", json.loads(result.stdout)["error"])
+        self.assertFalse(alt.exists())
+        self.assert_result(self.run_cli("--staged", extra_env={
+            "GIT_INDEX_FILE": str(self.root / ".git" / "index")
+        }), 0, 0, 0)
 
     def test_committed_snapshot_not_worktree(self):
         base = self.git("rev-parse", "HEAD")

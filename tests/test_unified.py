@@ -38,8 +38,8 @@ class UnifiedTests(unittest.TestCase):
     def test_default_help_advertises_manifest(self):
         self.assertIn("manifest", self.run_ok("--help").stdout)
         self.assertIn("suocheck manifest", self.run_ok("manifest", "--help").stdout)
-        self.assertEqual(self.run_ok("--version").stdout.strip(), "SuoCheck 0.2.0")
-        self.assertEqual(self.run_ok("manifest", "--version").stdout.strip(), "suocheck manifest 0.2.0")
+        self.assertEqual(self.run_ok("--version").stdout.strip(), "SuoCheck 0.3.0")
+        self.assertEqual(self.run_ok("manifest", "--version").stdout.strip(), "suocheck manifest 0.3.0")
 
     def test_scan_verify_and_compare_through_unified_cli(self):
         self.run_ok("manifest", "scan", self.root, "-o", self.old)

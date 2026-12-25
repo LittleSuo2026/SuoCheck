@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0]
+
+- Add a published pre-commit hook for staged project consistency checks.
+- Add a JSON Schema for optional editor and external validator integration.
+- Reject alternate Git indexes in staged mode rather than silently checking the wrong snapshot.
+- Document which established tools to reuse instead of duplicating their features.
+
 ## [0.2.0]
 
 - Merge the standalone SuoPack 0.2.0 implementation into SuoCheck.

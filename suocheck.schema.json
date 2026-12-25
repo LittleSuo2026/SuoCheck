@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SuoCheck configuration v1",
+  "description": "Structural validation only. The SuoCheck CLI remains authoritative for semantic rules and snapshot evaluation.",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "const": 1
+    },
+    "impact": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/impact"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "equal": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/equal"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    },
+    "exists": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/exists"
+      },
+      "minItems": 0,
+      "maxItems": 1000
+    }
+  },
+  "required": [
+    "version"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]{1,100}$"
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1024,
+      "pattern": "^(?!.*[\\\\:\\x00-\\x1f])(?!.*(?:^|/)(?:\\.|\\.\\.|\\.[Gg][Ii][Tt])(?:/|$))[^/]+(?:/[^/]+)*$"
+    },
+    "extractor": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "$ref": "#/$defs/path"
+        },
+        "pattern": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "file",
+        "pattern"
+      ],
+      "additionalProperties": false
+    },
+    "impact": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "watch": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "require": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "minItems": 1,
+          "maxItems": 1000
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024,
+          "pattern": "^[^\\x00-\\x1f]+$"
+        }
+      },
+      "required": [
+        "id",
+        "watch",
+        "require",
+        "message"
+      ],
+      "additionalProperties": false
+    },
+    "equal": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "left": {
+          "$ref": "#/$defs/extractor"
+        },
+        "right": {
+          "$ref": "#/$defs/extractor"
+        }
+      },
+      "required": [
+        "id",
+        "left",
+        "right"
+      ],
+      "additionalProperties": false
+    },
+    "exists": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        }
+      },
+      "required": [
+        "id",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

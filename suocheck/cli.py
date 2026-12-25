@@ -390,6 +390,15 @@ def main(argv=None) -> int:
     args = parse_args(argv)
     try:
         root = repository_root(args.root)
+        if args.staged and os.environ.get("GIT_INDEX_FILE"):
+            # Git can provide an alternate index for pathspec/partial commits.
+            # Our git helper intentionally strips overrides. Reject nonstandard
+            # indexes rather than letting a hook silently inspect the wrong one.
+            canonical = root / os.fsdecode(git(root, "rev-parse", "--git-path", "index").rstrip(b"\r\n"))
+            supplied = Path(os.environ["GIT_INDEX_FILE"])
+            normalize = lambda p: os.path.normcase(os.path.abspath(p))
+            if normalize(supplied) != normalize(canonical):
+                raise CheckError("alternate Git index is unsupported; stage changes explicitly and commit without pathspecs")
         base = revision(root, args.base or "HEAD")
         snapshot = Snapshot(root, "index" if args.staged else "commit" if args.head else "worktree",
                             revision(root, args.head) if args.head else None)

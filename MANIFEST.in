@@ -4,3 +4,5 @@ include CHANGELOG.md
 include suocheck.json
 recursive-include docs *.md *.json
 recursive-include tests *.py
+include suocheck.schema.json
+include .pre-commit-hooks.yaml

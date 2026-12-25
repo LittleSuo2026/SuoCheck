@@ -20,6 +20,18 @@
         "docs/manifest.md"
       ],
       "message": "Review manifest documentation after changing the implementation."
+    },
+    {
+      "id": "config-schema-review",
+      "watch": [
+        "suocheck/cli.py",
+        "suocheck.schema.json",
+        ".pre-commit-hooks.yaml"
+      ],
+      "require": [
+        "docs/integrations.md"
+      ],
+      "message": "Review schema and hook integrations when their implementation changes."
     }
   ],
   "equal": [
@@ -103,6 +115,18 @@
     {
       "id": "dogfood-evidence-present",
       "path": "docs/dogfood.md"
+    },
+    {
+      "id": "configuration-schema-present",
+      "path": "suocheck.schema.json"
+    },
+    {
+      "id": "precommit-hook-present",
+      "path": ".pre-commit-hooks.yaml"
+    },
+    {
+      "id": "integrations-guide-present",
+      "path": "docs/integrations.md"
     }
   ]
 }

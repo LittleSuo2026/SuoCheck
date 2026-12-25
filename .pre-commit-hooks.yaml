@@ -1,0 +1,8 @@
+- id: suocheck
+  name: SuoCheck project consistency
+  description: Check project invariants against the staged Git snapshot.
+  entry: suocheck --staged
+  language: python
+  pass_filenames: false
+  always_run: true
+  stages: [pre-commit]

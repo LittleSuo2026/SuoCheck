@@ -1,6 +1,6 @@
 # SuoCheck
 
-**Version: 0.2.0** · MIT · Python 3.11+ (Git required for consistency checks)
+**Version: 0.3.0** · MIT · Python 3.11+ (Git required for consistency checks)
 
 One small, offline verification toolkit for two related problems:
 
@@ -19,7 +19,7 @@ send data to a service, run model inference, or execute arbitrary commands
 from its configuration.
 
 The artifact-integrity commands were merged from the standalone SuoPack
-project in this release. Existing manifests and command options still work;
+project in v0.2.0. Existing manifests and command options still work;
 the canonical interface is now `suocheck manifest`, with `suopack` retained
 as a compatibility alias. See [manifest usage and migration](docs/manifest.md)
 and the [changelog](CHANGELOG.md).
@@ -45,6 +45,11 @@ suocheck manifest --help
 ```
 
 No third-party runtime packages or network access are needed.
+
+Integrate with existing tools rather than writing custom hook infrastructure:
+SuoCheck ships a pre-commit hook and a rule-file JSON Schema. See
+[optional integrations](docs/integrations.md) for staged hooks, editor/CI
+validation, and their limitations.
 
 ## Project consistency
 

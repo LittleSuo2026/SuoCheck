@@ -4,13 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "suocheck"
-version = "0.2.0"
+version = "0.3.0"
 description = "Deterministic project consistency checks and portable SHA-256 file manifests"
 requires-python = ">=3.11"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 dependencies = []
+
+[project.optional-dependencies]
+schema-test = ["jsonschema==4.26.0"]
 
 [project.scripts]
 suocheck = "suocheck.cli:main"
