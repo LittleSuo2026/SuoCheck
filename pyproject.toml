@@ -1,15 +1,22 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "suocheck"
-version = "0.1.0"
-description = "Deterministic, project-specific checks for documentation and code consistency"
+version = "0.2.0"
+description = "Deterministic project consistency checks and portable SHA-256 file manifests"
 requires-python = ">=3.11"
 readme = "README.md"
-license = {file = "LICENSE"}
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
 
 [project.scripts]
 suocheck = "suocheck.cli:main"
+suopack = "suopack.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["suocheck", "suocheck.*", "suopack", "suopack.*"]
+namespaces = false

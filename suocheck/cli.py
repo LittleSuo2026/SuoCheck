@@ -1,4 +1,4 @@
-"""Read-only Git-aware project consistency checks; no external dependencies."""
+"""Project consistency checks and manifest command dispatch."""
 from __future__ import annotations
 
 import argparse
@@ -360,7 +360,10 @@ def evaluate(snapshot: Snapshot, changed: list[str], config: dict) -> list[Findi
 
 
 def parse_args(argv=None):
-    p = argparse.ArgumentParser(description="Review potential project-sync drift and check explicit invariants.")
+    p = argparse.ArgumentParser(
+        description="Review potential project-sync drift and check explicit invariants.",
+        epilog="Use 'suocheck manifest --help' for SHA-256 file manifests (scan, verify, compare).",
+    )
     p.add_argument("--root", type=Path, default=Path.cwd(), help="any directory inside the target Git repository")
     p.add_argument("--config", default="suocheck.json", help="repository-relative JSON rule file")
     g = p.add_mutually_exclusive_group()
@@ -377,6 +380,13 @@ def parse_args(argv=None):
 
 
 def main(argv=None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "manifest":
+        # Keep the existing consistency CLI grammar unchanged. The manifest
+        # subcommand delegates to the exact same implementation as the
+        # historical standalone suopack compatibility entry point.
+        from suopack.cli import main as manifest_main
+        return manifest_main(argv[1:], prog="suocheck manifest")
     args = parse_args(argv)
     try:
         root = repository_root(args.root)

@@ -4,6 +4,10 @@ SuoCheck was used on [SuoPack](https://github.com/LittleSuo2026/SuoPack),
 a separate, usable file-integrity CLI. This is one small real-project
 validation, not a claim of effectiveness on all repositories.
 
+This historical test predates the merger of SuoPack into SuoCheck 0.2.0.
+The original [SuoPack rule configuration](evidence/suopack-rules.json)
+is retained alongside the captured reports for context.
+
 ## Real change
 
 SuoPack 0.1.0 (`9b149b89dc1d86af35532126228bb16513864c34`) creates and verifies

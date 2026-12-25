@@ -1,18 +1,28 @@
 # SuoCheck
 
-**Version: 0.1.0** · MIT · Python 3.11+ and Git
+**Version: 0.2.0** · MIT · Python 3.11+ (Git required for consistency checks)
 
-A read-only tool that checks project-specific documentation and code
-consistency. Meant for human and AI-assisted development, especially when
-a small source change ought to update version information, configuration,
-release notes or a related guide.
+One small, offline verification toolkit for two related problems:
 
-SuoCheck reports **confirmed mismatches** separately from **review items**.
-A changed source file without a companion documentation change is a reason to
-review the docs, not proof that the docs are incorrect. An explicitly checked
-version mismatch or missing required path is a definite violation. SuoCheck
-does not generate or rewrite documentation, send data to a service, run
-model inference, or execute arbitrary commands from its configuration.
+- **Project consistency:** check project-specific documentation and code
+  relationships, separating confirmed mismatches from review items.
+- **Artifact integrity:** create a deterministic SHA-256 file manifest,
+  verify a current directory against it, and compare two inventories without
+  access to the original directories.
+
+A changed source file without a companion documentation change is a reason
+to review the docs, not proof that the docs are incorrect. An explicitly checked
+version mismatch or missing required path is a definite violation. The checker
+is read-only. Manifest scan writes only its requested manifest; verify and
+compare are read-only. SuoCheck does not generate or rewrite documentation,
+send data to a service, run model inference, or execute arbitrary commands
+from its configuration.
+
+The artifact-integrity commands were merged from the standalone SuoPack
+project in this release. Existing manifests and command options still work;
+the canonical interface is now `suocheck manifest`, with `suopack` retained
+as a compatibility alias. See [manifest usage and migration](docs/manifest.md)
+and the [changelog](CHANGELOG.md).
 
 ## Start
 
@@ -21,18 +31,25 @@ From a checkout of this project:
 ```sh
 python -m suocheck --help
 python -m suocheck --root /path/to/project
+python -m suocheck manifest scan artifacts
+python -m suocheck manifest verify artifacts
 ```
 
 Or install locally with a Python packaging environment that already has
-setuptools 61+:
+setuptools 77+ and a wheel builder:
 
 ```sh
 python -m pip install --no-build-isolation .
 suocheck --root /path/to/project
+suocheck manifest --help
 ```
 
-No third-party runtime packages or network access are needed. The target
-repository must have an initial Git commit and a rule file. Put the following
+No third-party runtime packages or network access are needed.
+
+## Project consistency
+
+For consistency checks the target repository must have an initial Git
+commit and a rule file. Put the following
 example in its root as `suocheck.json` and customize the paths and patterns:
 
 ```json
@@ -126,14 +143,17 @@ errors are emitted by argparse on stderr).
 python -m unittest discover -s tests -v
 ```
 
-Each test runs the actual CLI against a newly initialized temporary Git repository.
-Coverage includes clean and drifted reviews, staged versus working-tree content,
-committed snapshots, deletion, missing and ambiguous matches, incorrect
-configuration, traversal and symlink rejection, and output formats.
+The consistency tests run the actual CLI against newly initialized temporary
+Git repositories. Coverage includes clean and drifted reviews, staged versus
+working-tree content, committed snapshots, deletion, missing and ambiguous
+matches, incorrect configuration, traversal and symlink rejection, and
+output formats. The manifest tests operate on real temporary directories and
+cover deterministic hashes, modified/missing/added files, offline comparison,
+unsafe manifest rejection, and compatibility across the two command names.
 
 ## Limitations and safety
 
-SuoCheck is intentionally narrower than a semantic documentation analyzer.
+The consistency checker is intentionally narrower than a semantic documentation analyzer.
 It only checks the relationships you declare; detecting no issues is not proof
 that an entire project is truthful or complete. Changes can be relevant without
 requiring documentation edits. Explicit rules themselves require review as
@@ -153,14 +173,16 @@ with a review-only change-impact checklist in one offline command.
 
 ## 简介
 
-SuoCheck（求索检查）用于发现代码、版本、配置与项目文档之间的同步遗漏。
-可疑变更仅列为待复核，明确违反规则才确认为不一致。它不依赖模型 API，
+SuoCheck（求索检查）现在包含项目一致性检查与文件完整性检查两部分。
+一致性检查可发现代码、版本、配置与项目文档之间的同步遗漏；可疑变更仅列为
+待复核，明确违反规则才确认为不一致。使用 `suocheck manifest` 可以生成
+SHA-256 文件清单、核验实际目录并离线比较两个清单。工具不依赖模型 API，
 不会自动改写文档，并可在本地或现有 CI 运行。
 
 ## Real-project validation
 
 SuoCheck was dogfooded during development of
-[SuoPack](https://github.com/LittleSuo2026/SuoPack), a standalone file-integrity
-tool. See the [reproducible version-change test](docs/dogfood.md), including
+[SuoPack](https://github.com/LittleSuo2026/SuoPack), a then-standalone file-integrity
+tool (now integrated into SuoCheck). See the [reproducible version-change test](docs/dogfood.md), including
 actual before/after reports: two confirmed version mismatches and one review
 item when docs were stale, zero findings after synchronizing them.
